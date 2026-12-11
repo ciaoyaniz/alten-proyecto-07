@@ -1,0 +1,18 @@
+[Unit]
+Description=Actualiza app de inventario si hay una imagen nueva en ghcr.io
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ciaoyaniz
+ExecStart=/usr/bin/bash /home/ciaoyaniz/alten-proyecto-07/despliegue/actualizar.sh
+
+# Opciones configuradas:
+# ----------------------
+# Requires y After docker.service -> no se lanza sin el daemon de Docker en marcha
+# network-online.target -> espera a tener red para llegar a ghcr.io
+# Type=oneshot -> el servicio hace su trabajo y termina; lo vuelve a lanzar el timer
+# User=ciaoyaniz -> corre con mi usuario, que está en el grupo docker, y no como root
+# /usr/bin/bash y ruta absoluta -> el script no necesita permiso de ejecución

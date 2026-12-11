@@ -1,0 +1,12 @@
+Host vm-ubu-web
+    HostName 192.168.60.72
+    User ciaoyaniz
+    IdentityFile ~/.ssh/pc-windows
+    IdentitiesOnly yes
+
+# Opciones configuradas:
+# ----------------------
+# Host vm-ubu-web -> el mismo nombre que la VM, así entro con ssh vm-ubu-web
+# HostName -> la IP fija de la VM en VMnet1
+# IdentityFile -> la clave pc-windows del proyecto 01, la única del curso
+# IdentitiesOnly yes -> usa solo esa clave y no prueba otras

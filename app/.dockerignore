@@ -1,0 +1,10 @@
+test_app.py
+requirements-dev.txt
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Opciones configuradas:
+# ----------------------
+# test_app.py y requirements-dev.txt -> las pruebas no van a producción
+# __pycache__/ y las cachés -> restos de ejecutar las pruebas en local

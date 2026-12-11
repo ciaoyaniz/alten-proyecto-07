@@ -1,0 +1,17 @@
+[Unit]
+Description=Busca cada 2 minutos una imagen nueva de app de inventario
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+Unit=inventario-actualizar.service
+
+[Install]
+WantedBy=timers.target
+
+# Opciones configuradas:
+# ----------------------
+# OnBootSec=2min -> la primera comprobación, a los 2 minutos de arrancar la VM
+# OnUnitActiveSec=2min -> después, 2 minutos desde la última ejecución
+# Unit= -> el servicio que lanza; es el mismo nombre y se podría omitir
+# WantedBy=timers.target -> systemctl enable lo arranca con el sistema

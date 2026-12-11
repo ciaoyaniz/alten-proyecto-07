@@ -1,0 +1,11 @@
+.env
+certs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Opciones configuradas:
+# ----------------------
+# .env -> las contraseñas de PostgreSQL se quedan en la VM y en mi PC
+# certs/ -> la clave privada del certificado solo existe en vm-ubu-web
+# __pycache__/ y las cachés -> restos de lanzar las pruebas en local

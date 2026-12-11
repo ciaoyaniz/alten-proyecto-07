@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+
+  imagen:
+    needs: pruebas
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: app
+          push: false
+          build-args: APP_VERSION=${{ github.sha }}
+
+# Opciones configuradas:
+# ----------------------
+# pull_request a develop y main -> cada Pull Request pasa las pruebas antes de poder integrarse
+# push a develop -> también se comprueba lo que ya está integrado en desarrollo
+# permissions contents: read -> el token del workflow solo puede leer el repositorio
+# runs-on ubuntu-24.04 -> runner alojado por GitHub; nada se ejecuta en vm-ubu-web
+# working-directory: app -> los comandos se lanzan donde están app.py y las pruebas
+# python-version 3.13 -> la misma versión que la imagen
+# ruff check -> errores de sintaxis, nombres sin definir e imports sin usar
+# pytest -q -> las pruebas de test_app.py, sin base de datos
+# imagen con needs: pruebas -> solo se construye si las pruebas pasan
+# push: false -> comprueba que el Dockerfile construye, pero no publica nada

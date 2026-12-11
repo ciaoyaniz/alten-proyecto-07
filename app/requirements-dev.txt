@@ -1,0 +1,7 @@
+pytest==8.4.2
+ruff==0.13.0
+
+# Opciones configuradas:
+# ----------------------
+# archivo aparte -> pytest y ruff solo los instala la CI y no entran en la imagen
+# versiones fijas -> la CI da el mismo resultado hoy que dentro de un mes
