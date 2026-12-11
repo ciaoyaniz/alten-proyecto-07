@@ -1,6 +1,54 @@
-# alten-proyecto-07: Despliegue continuo con Docker
+# Proyecto 07: Despliegue continuo de una aplicación en contenedores
 
-Archivos de la solución del proyecto 7. Esta carpeta es el repositorio `alten-proyecto-07` de GitHub. En `vm-ubu-web` (`192.168.60.72`) solo van los archivos que necesita el servidor, en la carpeta `~/alten-proyecto-07`. Las pruebas, los workflows y el `config` de SSH se quedan en el PC y en GitHub.
+Una aplicación web mínima en Flask conectada a PostgreSQL, en contenedores aislados detrás de un proxy inverso Nginx con HTTPS. Su despliegue está automatizado desde GitHub con ramas protegidas, Pull Requests revisadas y GitHub Actions, y el servidor se actualiza solo cada vez que se integra un cambio en `main`. Forma parte del curso de ASIR de ALTEN y está montado en VMware Workstation sobre la red solo anfitrión `192.168.60.0/24`.
+
+![Arquitectura del proyecto 07](img/arquitectura.svg)
+
+## Máquinas y servicios
+
+| Elemento | Dirección | Función |
+|---|---|---|
+| `vm-ubu-web` | `192.168.60.72` | Ubuntu Server con Docker, `ufw` y los contenedores `proxy`, `app` y `db` |
+| GitHub Actions | `github.com` | Pasa las pruebas en cada Pull Request y publica la imagen en cada merge a `main` |
+| GitHub Container Registry | `ghcr.io` | Guarda la imagen de la aplicación que descarga `vm-ubu-web` |
+
+La aplicación se abre en https://inventario.lab desde el PC.
+
+## Pasos
+
+0. [Enunciado](docs/00-enunciado.md)
+1. [Preparar el servidor](docs/01-preparar-servidor.md)
+2. [Instalar Docker](docs/02-instalar-docker.md)
+3. [Crear la aplicación](docs/03-crear-aplicacion.md)
+4. [Configurar el proxy](docs/04-configurar-proxy.md)
+5. [Configurar el cortafuegos](docs/05-configurar-cortafuegos.md)
+6. [Subir el repositorio](docs/06-subir-repositorio.md)
+7. [Proteger las ramas](docs/07-proteger-ramas.md)
+8. [Automatizar el despliegue](docs/08-automatizar-despliegue.md)
+9. [Probar el flujo](docs/09-probar-flujo.md)
+10. [Vigilar con Zabbix](docs/10-vigilar-zabbix.md)
+11. [Comprobar el proyecto](docs/11-comprobar-proyecto.md)
+
+## Qué hay en el repositorio
+
+| Carpeta | Contenido |
+|---|---|
+| `docs/` | El enunciado y un documento por paso |
+| `img/` | Los diagramas |
+| El resto | Los archivos de la solución, explicados en las tablas siguientes |
+
+Este repositorio es la carpeta `solucion` de mi PC. Su raíz es la aplicación porque así lo pide la consigna para que funcionen los workflows de `.github/workflows/`.
+
+## Antes de montarlo
+
+
+| Marcador | Qué va |
+|---|---|
+| `MI-USUARIO-GITHUB` | Mi usuario de GitHub, en minúsculas (`mi-usuario-github`) en el `.env` porque `ghcr.io` no admite mayúsculas |
+| `MI-REVISOR-GITHUB` | La segunda cuenta que aprueba las Pull Requests a `main` |
+| `MI-CLAVE-PG-ADMIN` y `MI-CLAVE-PG-APP` | Las contraseñas de los dos usuarios de PostgreSQL en el `.env` |
+
+El `.env` no está en el repositorio porque lo deja fuera el [.gitignore](.gitignore), como pide la consigna. Sus variables están explicadas en el [PASO 3](docs/03-crear-aplicacion.md).
 
 ## Qué hay en la solución
 
@@ -53,7 +101,7 @@ La carpeta `certs/` no está en la solución porque la crea `crear-certificado.s
 
 ## Cómo se usa
 
-1. Los pasos van en el orden de los documentos de `docs/`. En la VM todos los comandos se lanzan desde `~/alten-proyecto-07` y en el PC desde la carpeta `solucion`.
+1. Los pasos van en el orden de los documentos de [docs/](docs/). En la VM todos los comandos se lanzan desde `~/alten-proyecto-07` y en el PC desde la carpeta `solucion`.
 2. Los scripts se lanzan con `bash scripts/<script>.sh` porque el permiso de ejecución no viaja al copiarlos.
 3. Antes de arrancar nada sustituyo en el `.env` `mi-usuario-github` por mi usuario de GitHub en minúsculas y `MI-CLAVE-PG-ADMIN` y `MI-CLAVE-PG-APP` por mis contraseñas.
 4. Para recrear la base de datos desde cero: `docker compose down -v` y `docker compose up -d`, que vuelve a lanzar `01-inventario.sh`.
